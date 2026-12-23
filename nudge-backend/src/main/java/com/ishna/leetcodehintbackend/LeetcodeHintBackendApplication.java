@@ -9,5 +9,4 @@ public class LeetcodeHintBackendApplication {
     public static void main(String[] args) {
         SpringApplication.run(LeetcodeHintBackendApplication.class, args);
     }
-
 }
