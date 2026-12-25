@@ -1,30 +1,32 @@
 package com.ishna.leetcodehintbackend;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 public class HintController {
 
-    private final GeminiService geminiService;
+    private final HintService hintService;
 
-    public HintController(GeminiService geminiService) {
-        this.geminiService = geminiService;
+    public HintController(HintService hintService) {
+        this.hintService = hintService;
     }
 
     @PostMapping("/api/hint")
     public HintResponse getHint(@RequestBody HintRequest request) {
-        String prompt = """
-                You are a patient coding tutor helping a student who is stuck.
-                Give ONE short hint (level %d of 4, where 1 is the smallest nudge)
-                for the problem below. Do NOT write any code and do NOT reveal the full solution.
+        if (request.title() == null || request.title().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Title is required");
+        }
+        if (request.description() == null || request.description().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Description is required");
+        }
+        if (request.level() < 1 || request.level() > 4) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Level must be between 1 and 4");
+        }
 
-                Problem title: %s
-                Problem description: %s
-                """.formatted(request.level(), request.title(), request.description());
-
-        String hint = geminiService.generate(prompt);
-        return new HintResponse(hint);
+        return new HintResponse(hintService.getHint(request));
     }
 }

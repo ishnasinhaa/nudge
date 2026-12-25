@@ -22,9 +22,11 @@ public class GeminiService {
         this.model = model;
     }
 
-    public String generate(String prompt) {
-        // The JSON shape Gemini expects: {"contents":[{"parts":[{"text":"..."}]}]}
+    public String generate(String systemInstruction, String prompt) {
         Map<String, Object> body = Map.of(
+                "system_instruction", Map.of(
+                        "parts", List.of(Map.of("text", systemInstruction))
+                ),
                 "contents", List.of(
                         Map.of("parts", List.of(Map.of("text", prompt)))
                 )
