@@ -41,7 +41,7 @@ public class GeminiService {
                 .body(GeminiResponse.class);
 
         if (response == null || response.candidates() == null || response.candidates().isEmpty()) {
-            return "Sorry, no hint could be generated.";
+            throw new IllegalStateException("Gemini returned no hint");
         }
         return response.candidates().get(0).content().parts().get(0).text();
     }
