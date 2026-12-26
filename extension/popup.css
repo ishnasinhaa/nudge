@@ -1,0 +1,33 @@
+body {
+  width: 340px;
+  font-family: system-ui, sans-serif;
+  padding: 12px;
+  margin: 0;
+}
+h1 { font-size: 20px; margin: 0 0 12px; }
+.status { font-size: 12px; color: #666; margin: -6px 0 8px; }
+label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 4px; }
+input, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  font-family: inherit;
+}
+textarea { resize: vertical; }
+.levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 12px 0;
+}
+.level-btn { padding: 8px; cursor: pointer; }
+.level-btn:disabled { cursor: wait; opacity: 0.6; }
+.hint {
+  background: #f4f4f6;
+  border-radius: 8px;
+  padding: 10px;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+.level-btn.used::after { content: " ✓"; color: #2e7d32; }
+.hint.error { background: #fdecea; color: #b71c1c; }

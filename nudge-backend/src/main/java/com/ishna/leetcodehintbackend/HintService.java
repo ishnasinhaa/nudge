@@ -35,7 +35,7 @@ public class HintService {
                     Do not name the algorithm or data structure.
                     """;
             case 3 -> """
-                                case 3 -> ""
+                              
             LEVEL 3 - APPROACH: Name the key technique or data structure and explain
             in 1-2 sentences WHY it makes the problem easier, plus the time complexity.
                     Do NOT describe what to do step by step or inside the loop.

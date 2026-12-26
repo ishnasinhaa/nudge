@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Nudge</h1>
+  <p id="status" class="status"></p>
+
+  <label for="title">Problem title</label>
+  <input id="title" type="text" placeholder="e.g. Two Sum">
+
+  <label for="description">Problem description</label>
+  <textarea id="description" rows="5" placeholder="Paste the problem description"></textarea>
+
+  <div class="levels">
+    <button class="level-btn" data-level="1">1 · Rephrase</button>
+    <button class="level-btn" data-level="2">2 · Nudge</button>
+    <button class="level-btn" data-level="3">3 · Approach</button>
+    <button class="level-btn" data-level="4">4 · Steps</button>
+  </div>
+
+  <div id="hint" class="hint">Pick a level to get a hint.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
