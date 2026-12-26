@@ -243,3 +243,5 @@ async function loadProblem() {
 }
 
 loadProblem();
+// Wake the server early, so the first hint comes sooner
+fetch(BACKEND_URL.replace("/api/hint", "/api/hello")).catch(() => {});
