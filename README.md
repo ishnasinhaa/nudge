@@ -22,7 +22,7 @@ Nudge is a Chrome extension that gives AI hints in four levels. You start with a
 - Limits each user to 20 new hints a day, with a separate cap across all users
 - Doesn't count a hint against you if the AI request fails
 
-<img src="docs/popup.png" alt="The Nudge popup with four levels arranged like a staircase" width="300">
+<img src="docs/popup.png" alt="The Nudge popup with four levels arranged like a staircase" width="700">
 
 ## How it works
 
