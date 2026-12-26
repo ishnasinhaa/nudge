@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Nudge",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "description": "Graded AI hints for coding problems, never the full solution.",
   "action": {
     "default_popup": "popup.html"
   },
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": [
-    "http://localhost:8080/*",
+    "https://nudge-backend-rx6b.onrender.com/*",
     "https://leetcode.com/*"
   ]
 }

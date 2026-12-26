@@ -1,4 +1,4 @@
-const BACKEND_URL = "http://localhost:8080/api/hint";
+const BACKEND_URL = "https://nudge-backend-rx6b.onrender.com/api/hint";
 const TIMEOUT_MS = 90_000;     // give up after 90 seconds
 const SLOW_MESSAGE_MS = 6_000; // after 6 seconds, explain the wait
 
@@ -7,6 +7,15 @@ const descriptionInput = document.getElementById("description");
 const hintBox = document.getElementById("hint");
 const statusText = document.getElementById("status");
 const buttons = document.querySelectorAll(".level-btn");
+const problemName = document.getElementById("problem-name");
+const editor = document.getElementById("editor");
+const hintCard = document.getElementById("hint-card");
+const hintHeader = document.getElementById("hint-header");
+const hintLabel = document.getElementById("hint-label");
+const copyButton = document.getElementById("copy");
+const loadingDots = document.getElementById("loading");
+
+const LEVEL_NAMES = { 1: "Rephrase", 2: "Nudge", 3: "Approach", 4: "Steps" };
 
 let storageKey = null; // e.g. "progress:two-sum"
 let hints = {};        // e.g. { 1: "Imagine you have...", 2: "What if..." }
@@ -30,9 +39,11 @@ async function getClientId() {
 }
 
 async function getHint(level) {
+  markActiveLevel(level);
+
   // Already unlocked: show the saved hint without calling the backend
   if (hints[level]) {
-    showHint(hints[level]);
+    showHint(hints[level], level);
     return;
   }
 
@@ -41,20 +52,21 @@ async function getHint(level) {
 
   if (!title || !description) {
     showError("Please enter the problem title and description.");
+    editor.open = true;
     return;
   }
 
-  showHint("Thinking...");
+  showLoading("Thinking...");
   setButtonsDisabled(true);
   const slowTimer = setTimeout(
-    () => showHint("Still working. The server may be waking up, so keep this popup open..."),
+    () => showLoading("Still working. The server may be waking up, so keep this popup open..."),
     SLOW_MESSAGE_MS
   );
 
   try {
     const response = await fetch(BACKEND_URL, {
       method: "POST",
-            headers: {
+      headers: {
         "Content-Type": "application/json",
         "X-Client-Id": await getClientId()
       },
@@ -69,7 +81,7 @@ async function getHint(level) {
     }
 
     const data = await response.json();
-    showHint(data.hint);
+    showHint(data.hint, level);
     await saveHint(level, data.hint);
   } catch (e) {
     if (e.name === "TimeoutError") {
@@ -89,21 +101,54 @@ function errorMessage(status, backendMessage) {
   return "The server had a problem. Please try again.";
 }
 
-function showHint(text) {
-  hintBox.classList.remove("error");
+function showHint(text, level) {
+  hintCard.classList.remove("error");
+  loadingDots.hidden = true;
+  hintHeader.hidden = false;
+  hintLabel.textContent = `Level ${level}: ${LEVEL_NAMES[level]}`;
+  copyButton.textContent = "Copy";
+  hintBox.textContent = text;
+}
+
+function showLoading(text) {
+  hintCard.classList.remove("error");
+  loadingDots.hidden = false;
+  hintHeader.hidden = true;
   hintBox.textContent = text;
 }
 
 function showError(text) {
-  hintBox.classList.add("error");
+  hintCard.classList.add("error");
+  loadingDots.hidden = true;
+  hintHeader.hidden = true;
   hintBox.textContent = text;
 }
+
+function showStatus(text) {
+  statusText.textContent = text;
+  statusText.hidden = !text; // an empty message takes up no space
+}
+
+function markActiveLevel(level) {
+  buttons.forEach(button => {
+    button.classList.toggle("active", Number(button.dataset.level) === level);
+  });
+}
+
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(hintBox.textContent);
+    copyButton.textContent = "Copied";
+  } catch (e) {
+    copyButton.textContent = "Couldn't copy";
+  }
+});
 
 function setButtonsDisabled(disabled) {
   buttons.forEach(button => button.disabled = disabled);
 }
 
-// ---------- Part 2: remembering hints for each problem (new) ----------
+// ---------- Part 2: remembering hints for each problem ----------
 
 async function loadProgress(url) {
   // "https://leetcode.com/problems/two-sum/description/" -> "two-sum"
@@ -136,6 +181,7 @@ function markUsedLevels() {
 
 // If you type a different title, the saved hints no longer match it
 titleInput.addEventListener("input", () => {
+  problemName.textContent = titleInput.value.trim() || "No problem loaded";
   storageKey = null;
   hints = {};
   markUsedLevels();
@@ -166,7 +212,8 @@ async function loadProblem() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
   if (!tab?.url?.startsWith("https://leetcode.com/problems/")) {
-    statusText.textContent = "Open a LeetCode problem to auto-fill, or type it in below.";
+    showStatus("Open a LeetCode problem to auto-fill, or type it in below.");
+    editor.open = true;
     return;
   }
 
@@ -179,14 +226,19 @@ async function loadProblem() {
     });
     const problem = injection.result;
 
-    if (problem.title) titleInput.value = problem.title;
+    if (problem.title) {
+      titleInput.value = problem.title;
+      problemName.textContent = problem.title;
+    }
     if (problem.description) descriptionInput.value = problem.description;
 
-    statusText.textContent = problem.description
-      ? "Loaded from page: " + problem.title
-      : "Couldn't read the description. Wait for the page to load, then reopen Nudge.";
+    if (!problem.description) {
+      showStatus("Couldn't read the description. Wait for the page to load, then reopen Nudge.");
+      editor.open = true;
+    }
   } catch (e) {
-    statusText.textContent = "Couldn't read this page. Try refreshing it, then reopen Nudge.";
+    showStatus("Couldn't read this page. Try refreshing it, then reopen Nudge.");
+    editor.open = true;
   }
 }
 

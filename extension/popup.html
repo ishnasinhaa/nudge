@@ -1,27 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark light">
+  <title>Nudge</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1>Nudge</h1>
-  <p id="status" class="status"></p>
+  <header>
+    <p class="brand">Nudge</p>
+    <h1 id="problem-name">No problem loaded</h1>
+    <p id="status" class="status" hidden></p>
+  </header>
 
-  <label for="title">Problem title</label>
-  <input id="title" type="text" placeholder="e.g. Two Sum">
+  <details id="editor">
+    <summary>Edit problem</summary>
+    <label for="title">Title</label>
+    <input id="title" type="text" placeholder="e.g. Two Sum">
+    <label for="description">Description</label>
+    <textarea id="description" rows="4" placeholder="Paste the problem description"></textarea>
+  </details>
 
-  <label for="description">Problem description</label>
-  <textarea id="description" rows="5" placeholder="Paste the problem description"></textarea>
-
-  <div class="levels">
-    <button class="level-btn" data-level="1">1 · Rephrase</button>
-    <button class="level-btn" data-level="2">2 · Nudge</button>
-    <button class="level-btn" data-level="3">3 · Approach</button>
-    <button class="level-btn" data-level="4">4 · Steps</button>
+  <div class="ladder">
+    <button class="level-btn" data-level="1">
+      <span class="step">1</span>
+      <span class="name">Rephrase</span>
+      <span class="about">What is it asking?</span>
+    </button>
+    <button class="level-btn" data-level="2">
+      <span class="step">2</span>
+      <span class="name">Nudge</span>
+      <span class="about">One small push</span>
+    </button>
+    <button class="level-btn" data-level="3">
+      <span class="step">3</span>
+      <span class="name">Approach</span>
+      <span class="about">The key idea</span>
+    </button>
+    <button class="level-btn" data-level="4">
+      <span class="step">4</span>
+      <span class="name">Steps</span>
+      <span class="about">The plan, no code</span>
+    </button>
   </div>
 
-  <div id="hint" class="hint">Pick a level to get a hint.</div>
+  <section id="hint-card" class="hint-card">
+    <div id="hint-header" class="hint-header" hidden>
+      <span id="hint-label"></span>
+      <button id="copy" class="copy-btn">Copy</button>
+    </div>
+    <div id="loading" class="loading" hidden>
+      <span></span><span></span><span></span>
+    </div>
+    <div id="hint" class="hint" aria-live="polite">Start at level 1, and only climb if you're still stuck.</div>
+  </section>
 
   <script src="popup.js"></script>
 </body>
