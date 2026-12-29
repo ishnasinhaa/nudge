@@ -10,10 +10,10 @@ Nudge is a Chrome extension that gives AI hints in four levels. You start with a
 
 | Level | What you get |
 |---|---|
-| 1. Rephrase | The problem in simpler words, with a tiny example |
-| 2. Nudge | One guiding question or key observation |
-| 3. Approach | The technique to use, and why it helps |
-| 4. Steps | The algorithm in plain English, with no code |
+| 1. Rephrase |  The problem in simpler words, with a tiny example |
+| 2. Nudge |  One guiding question or key observation |
+| 3. Approach |  The technique to use, and why it helps |
+| 4. Steps |  The algorithm in plain English, with no code |
 
 ## Features
 
